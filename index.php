@@ -2,15 +2,31 @@
 
 $title = "UrbanFlow - WebShop";
 
-$navigation = ["Men", "Women", "Kids"];
+$navigation = [
+	[
+		"name" => "Men",
+		"link" => "men.php"
+	],
+	[
+		"name" => "Women",
+		"link" => "women.php"
+	],
+	[
+		"name" => "Kids",
+		"link" => "kids.php"
+	]
+];
 
 $heroTittle = "The new spring collection has arrived!";
 
-$location = "Los Angeles, CA, USA";
-$street = "Sunset Blvd 1234";
-$phoneNumber = "+1 (213) 555-7890";
-$email = "info@urbanflow.com";
-$workingHours = "Mon-Fri: 9AM - 6PM"
+$footerContact = [
+	"location" => "Los Angeles, CA, USA",
+	"street" => "Sunset Blvd 1234",
+	"phone_number" => "+1 (213) 555-7890",
+	"email" => "info@urbanflow.com",
+	"working_hours" => "Mon-Fri: 9AM - 6PM"
+];
+
 
 ?>
 
@@ -24,7 +40,7 @@ $workingHours = "Mon-Fri: 9AM - 6PM"
 		<link rel="stylesheet" href="css/all.min.css" />
 		<script src="js/bootstrap.min.js"></script>
 		<script src="./js/fontawesome.min.js"></script>
-		<title> <?php echo $title; ?> </title>
+		<title><?php echo $title; ?></title>
 	</head>
 	<body>
 		<header>
@@ -43,13 +59,13 @@ $workingHours = "Mon-Fri: 9AM - 6PM"
 					>
 						<ul class="navbar-nav me-auto mb-2 mb-lg-0">
 							<li class="nav-item">
-								<a class="nav-link active" href="#"> <?php echo $navigation[0]; ?> </a>
+								<a class="nav-link active" href="<?php echo $navigation[0]['link'];?>"><?php echo $navigation[0]['name'];?></a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="#"> <?php echo $navigation[1]; ?> </a>
+								<a class="nav-link" href="<?php echo $navigation[1]['link'];?>"><?php echo $navigation[1]['name'];?></a>
 							</li>
 							<li class="nav-item">
-								<a class="nav-link" href="#"> <?php echo $navigation[2]; ?> </a>
+								<a class="nav-link" href="<?php echo $navigation[2]['link'];?>"><?php echo $navigation[2]['name'];?></a>
 							</li>
 						</ul>
 					</div>
@@ -425,13 +441,13 @@ $workingHours = "Mon-Fri: 9AM - 6PM"
 						<h5>Shop</h5>
 						<ul class="nav flex-column">
 							<li class="nav-item mb-2">
-								<a href="#" class="nav-link p-0 text-body-secondary"> <?php echo $navigation[0]; ?> </a>
+								<a href="<?php echo $navigation[0]['link'];?>" class="nav-link p-0 text-body-secondary"><?php echo $navigation[0]['name'];?></a>
 							</li>
 							<li class="nav-item mb-2">
-								<a href="#" class="nav-link p-0 text-body-secondary"> <?php echo $navigation[1]; ?> </a>
+								<a href="<?php echo $navigation[1]['link'];?>" class="nav-link p-0 text-body-secondary"><?php echo $navigation[1]['name'];?></a>
 							</li>
 							<li class="nav-item mb-2">
-								<a href="#" class="nav-link p-0 text-body-secondary"> <?php echo $navigation[2]; ?> </a>
+								<a href="<?php echo $navigation[2]['link'];?>" class="nav-link p-0 text-body-secondary"><?php echo $navigation[2]['name'];?></a>
 							</li>
 							<li class="nav-item mb-2">
 								<a href="#new-arrivals" class="nav-link p-0 text-body-secondary"
@@ -447,19 +463,19 @@ $workingHours = "Mon-Fri: 9AM - 6PM"
 						<h5>Contact</h5>
 						<address class="text-body-secondary">
 							<i class="fa-solid fa-location-dot me-2 mb-2"></i>
-							<?php echo $location; ?> <br />
+							<?php echo $footerContact['location']; ?> <br />
 
 							<i class="fa-solid fa-road me-2 mb-2"></i>
-							<?php echo $street; ?><br />
+							<?php echo $footerContact['street']; ?><br />
 
 							<i class="fa-solid fa-phone me-2 mb-2"></i>
-							<?php echo $phoneNumber; ?><br />
+							<?php echo $footerContact['phone_number']; ?><br />
 
 							<i class="fa-solid fa-envelope me-2 mb-2"></i>
-							<?php echo $email; ?><br />
+							<?php echo $footerContact['email']; ?><br />
 
 							<i class="fa-solid fa-clock me-2 mb-2"></i>
-							<?php echo $workingHours; ?>
+							<?php echo $footerContact['working_hours']; ?>
 						</address>
 					</div>
 					<div class="col-md-5 offset-md-1 mb-3">
@@ -487,7 +503,7 @@ $workingHours = "Mon-Fri: 9AM - 6PM"
 				<div
 					class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top"
 				>
-					<p>© 2026 UrbanFlow</p>
+					<p>Copyright &COPY; <?php echo date("Y"); ?> UrbanFlow</p>
 					<ul class="list-unstyled d-flex">
 						<li class="ms-3">
 							<a class="link-body-emphasis" href="" aria-label="Instagram"
